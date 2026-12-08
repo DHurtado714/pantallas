@@ -1,0 +1,10 @@
+Pantallas.xcodeproj/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Your office: addresses, names and scenes. Never commit it.
+config.json
+*.pen

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantallas · controla tus TV desde la Mac</title>
+<meta name="description" content="App nativa de macOS para cambiar la fuente de los TV conectados con extensores ASPEED AST1520 (video sobre IP).">
+<link rel="icon" href="img/icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #fff; --text: #1d1d1f; --text2: #6e6e73; --card: #f5f5f7; --sep: #0000001a; --accent: #5856d6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1c1c1e; --text: #f5f5f7; --text2: #a1a1a6; --card: #2b2b2b; --sep: #ffffff1a; --accent: #8785ff; } }
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--text); }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+  header { text-align: center; }
+  header img { width: 128px; height: 128px; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 8px; }
+  h2 { font-size: 24px; margin: 56px 0 16px; }
+  h3 { font-size: 17px; margin: 24px 0 8px; }
+  p, li { color: var(--text2); }
+  a { color: var(--accent); }
+  ul, ol { padding-left: 20px; }
+  .button { display: inline-block; margin: 24px 6px 0; padding: 10px 22px; border-radius: 999px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+  .button.plain { background: var(--card); color: var(--text); }
+  .command { position: relative; background: var(--card); border: 1px solid var(--sep); border-radius: 12px; }
+  pre { padding: 16px 84px 16px 16px; overflow-x: auto; font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .command button { position: absolute; top: 10px; right: 10px; padding: 4px 12px; border: 1px solid var(--sep); border-radius: 999px; background: var(--bg); color: var(--text); cursor: pointer; font: inherit; font-size: 13px; }
+  code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; }
+  footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--sep); font-size: 14px; color: var(--text2); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/icon.png" alt="">
+    <h1>Pantallas</h1>
+    <p>Cambia qué ve cada TV desde tu Mac. Para redes de video sobre IP con extensores ASPEED AST1520.</p>
+    <a class="button" href="#instalar">Instalar</a>
+    <a class="button plain" href="https://github.com/DHurtado714/pantallas">Código en GitHub</a>
+  </header>
+
+  <h2>Qué hace</h2>
+  <ul>
+    <li>Muestra todos los TV por piso, en tarjetas, en lista o sobre un plano.</li>
+    <li>Cambia la fuente de uno o varios TV, con reintento y deshacer.</li>
+    <li>Guarda escenas y las aplica con un clic, un atajo o desde la barra de menú.</li>
+    <li>Configura la red de los equipos y respalda sus parámetros.</li>
+    <li>Todo queda en un archivo en tu Mac: sin cuentas ni servidores.</li>
+  </ul>
+
+  <h2 id="instalar">Instalar</h2>
+  <p>Necesitas macOS 26 o posterior (Apple silicon o Intel).</p>
+
+  <h3>Con Homebrew</h3>
+  <div class="command"><pre><code>brew tap dhurtado714/pantallas https://github.com/DHurtado714/pantallas
+brew install --cask pantallas</code></pre><button type="button">Copiar</button></div>
+
+  <h3>Con curl</h3>
+  <div class="command"><pre><code>curl -fsSL https://raw.githubusercontent.com/DHurtado714/pantallas/main/install.sh | sh</code></pre><button type="button">Copiar</button></div>
+
+  <h3>Descarga manual</h3>
+  <ol>
+    <li>Descarga <a href="https://github.com/DHurtado714/pantallas/releases/latest/download/Pantallas.zip">Pantallas.zip</a>, ábrelo y mueve la app a Aplicaciones.</li>
+    <li>Ábrela. macOS la bloqueará porque no está notarizada por Apple.</li>
+    <li>Ve a Ajustes del Sistema › Privacidad y seguridad y elige <strong>Abrir de todos modos</strong>.</li>
+  </ol>
+  <p>La app no está notarizada: Homebrew y el instalador de curl le quitan la marca de cuarentena para que abra. Instálala solo si confías en el código.</p>
+
+  <h2>Primer uso</h2>
+  <ol>
+    <li>Permite el acceso a la red local cuando macOS lo pida.</li>
+    <li>En Ajustes › Red escribe la IP de uno o más equipos y, si quieres, la red de tu oficina.</li>
+    <li>Pulsa <strong>Buscar pantallas</strong>.</li>
+  </ol>
+
+  <h2>Antes de usarla</h2>
+  <p>Estos extensores aceptan Telnet como <code>root</code> sin contraseña. Ponlos en una red separada y nunca los expongas a internet. La app todavía es una versión temprana (0.1): la búsqueda automática no está verificada con equipos reales.</p>
+
+  <footer>Licencia MIT. Sin relación con ASPEED Technology.</footer>
+</main>
+<script>
+  document.querySelectorAll('.command button').forEach(function (button) {
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(button.parentElement.querySelector('code').textContent).then(function () {
+        button.textContent = 'Copiado';
+        setTimeout(function () { button.textContent = 'Copiar'; }, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>

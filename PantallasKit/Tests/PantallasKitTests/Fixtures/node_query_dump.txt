@@ -1,0 +1,41 @@
+
+ast3-client020000000001 login: root
+node_query --dump
+exit
+/ # node_query --dump
+--------------------------------
+MY_IP=10.0.0.53
+IS_HOST=n
+MY_MAC=020000000001
+STATE=s_srv_on
+HOSTNAME=ast3-client020000000001
+CH_SELECT_V=0003
+--------------------------------
+MY_IP=10.0.0.49
+IS_HOST=y
+MY_MAC=020000000004
+STATE=s_srv_on
+HOSTNAME=ast3-gateway0003
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+MY_IP=10.0.1.2
+IS_HOST=n
+MY_MAC=020000000002
+STATE=s_srv_on
+HOSTNAME=ast3-client020000000002
+CH_SELECT_V=0001
+--------------------------------
+MY_IP=10.0.1.1
+IS_HOST=y
+MY_MAC=020000000005
+STATE=s_srv_on
+HOSTNAME=ast3-gateway0001
+--------------------------------
+SOMETHING=else
+--------------------------------
+MY_IP=10.0.0.53
+IS_HOST=n
+MY_MAC=FFFFFFFFFFFF
+STATE=duplicate_should_lose
+HOSTNAME=ast3-client020000000001
+CH_SELECT_V=0001
+/ # 

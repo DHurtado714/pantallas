@@ -1,0 +1,53 @@
+# Push a tag like v0.2.0 to build the app, publish the release and point the Homebrew cask at it.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check out the tag
+        run: git checkout --detach "$GITHUB_REF_NAME"
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Library tests
+        working-directory: PantallasKit
+        run: swift test
+      - name: Build a universal app (ad-hoc signed)
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          xcodegen generate
+          xcodebuild -scheme Pantallas -configuration Release -destination 'generic/platform=macOS' \
+            -derivedDataPath .build/dd ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" build
+          APP=.build/dd/Build/Products/Release/Pantallas.app
+          codesign --verify --strict "$APP"
+          mkdir dist
+          ditto -c -k --keepParent "$APP" dist/Pantallas.zip
+          (cd dist && shasum -a 256 Pantallas.zip > Pantallas.zip.sha256)
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/Pantallas.zip dist/Pantallas.zip.sha256 \
+            --title "Pantallas ${GITHUB_REF_NAME#v}" --generate-notes
+      - name: Update the Homebrew cask
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          SHA="$(cut -d' ' -f1 dist/Pantallas.zip.sha256)"
+          git checkout main
+          sed -i '' -e "s/^  version \".*\"/  version \"$VERSION\"/" -e "s/^  sha256 \".*\"/  sha256 \"$SHA\"/" Casks/pantallas.rb
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore: cask $VERSION"
+          git push origin main

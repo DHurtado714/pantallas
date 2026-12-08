@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # macos-26 ships Xcode 26 (the app needs macOS 26 / Xcode 26).
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Library tests
+        working-directory: PantallasKit
+        run: swift test
+      - name: Build the app
+        run: |
+          xcodegen generate
+          xcodebuild -scheme Pantallas -destination 'platform=macOS' -derivedDataPath .build/dd CODE_SIGNING_ALLOWED=NO build
+      - name: Check the installer script
+        run: sh -n install.sh

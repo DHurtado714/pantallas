@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "value": {
+    "settings": {
+      "officeNetwork": "10.0.0.0/24",
+      "officeGateway": "10.0.0.1",
+      "seeds": ["10.0.0.20"],
+      "knownDevices": [
+        { "ip": "10.0.0.10", "role": "tx" },
+        { "ip": "10.0.0.20", "role": "rx" }
+      ]
+    },
+    "catalog": {
+      "floors": [{ "id": "piso-1", "name": "Piso 1" }],
+      "sources": [{ "channel": "0001", "name": "Presentación", "colorIndex": 1 }],
+      "screens": [
+        { "key": "ip-10.0.0.20", "name": "Recepción", "location": "", "floorID": "piso-1", "lastIP": "10.0.0.20" }
+      ]
+    }
+  }
+}
