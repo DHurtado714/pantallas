@@ -9,7 +9,7 @@ Necesitas macOS 26 o posterior.
 
 ```sh
 brew tap dhurtado714/pantallas https://github.com/DHurtado714/pantallas
-brew install --cask pantallas
+brew install --cask dhurtado714/pantallas/pantallas
 ```
 
 o bien

@@ -7,13 +7,15 @@ cask "pantallas" do
   desc "Control TVs connected with ASPEED AST1520 video-over-IP extenders"
   homepage "https://dhurtado714.github.io/pantallas/"
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "Pantallas.app"
 
   # The app is not notarized by Apple: without this, Gatekeeper would refuse to open it.
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{appdir}/Pantallas.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:           ["-dr", "com.apple.quarantine", "{{appdir}}/Pantallas.app"],
+        writable_paths: ["{{appdir}}/Pantallas.app"]
   end
 
   zap trash: "~/Library/Containers/com.naranjo.pantallas"
