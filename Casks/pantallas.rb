@@ -1,6 +1,6 @@
 cask "pantallas" do
   version "0.1.0"
-  sha256 "0000000000000000000000000000000000000000000000000000000000000000"
+  sha256 "29ec0c209df38eaa65a1aca51526773c6c3481ac2f05e8dd538d8c15691c842d"
 
   url "https://github.com/DHurtado714/pantallas/releases/download/v#{version}/Pantallas.zip"
   name "Pantallas"
